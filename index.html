@@ -1,11 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8">
-    <title>Stargazers log</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="我星标过的 GitHub 仓库日志，自动同步、可搜索、可筛选。">
+    <title>Stargazers Log · 我的星标仓库</title>
+    <link rel="stylesheet" href="assets/style.css">
   </head>
   <body>
-    <h1>Stargazers log</h1>
-    <p>A log of the repositories I've starred.</p>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-inner">
+          <div class="hero-badge">AUTO-SYNCED · GITHUB ACTIONS</div>
+          <h1>Stargazers <span>Log</span></h1>
+          <p class="hero-sub">我星标过的仓库，按更新时间排列 · 每日自动同步</p>
+          <div class="stats" id="stats" aria-live="polite">
+            <div class="stat"><span class="stat-num" id="stat-total">—</span><span class="stat-label">星标仓库</span></div>
+            <div class="stat"><span class="stat-num" id="stat-lang">—</span><span class="stat-label">编程语言</span></div>
+            <div class="stat"><span class="stat-num" id="stat-stars">—</span><span class="stat-label">累计 Stars</span></div>
+            <div class="stat"><span class="stat-num" id="stat-sync">—</span><span class="stat-label">最后同步</span></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="toolbar" aria-label="工具栏">
+          <div class="search-wrap">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.68 11.74a6 6 0 1 1 1.06-1.06l3.04 3.04a.75.75 0 1 1-1.06 1.06l-3.04-3.04ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z"/></svg>
+            <input id="search" type="search" placeholder="搜索仓库名、描述或话题…" autocomplete="off" aria-label="搜索仓库">
+          </div>
+          <select id="sort" aria-label="排序方式">
+            <option value="updated">最近更新</option>
+            <option value="stars">最多 Stars</option>
+            <option value="name">名称 A–Z</option>
+          </select>
+        </section>
+
+        <section class="filters" id="filters" aria-label="语言筛选"></section>
+
+        <div id="status" class="status" role="status">正在加载数据…</div>
+
+        <section class="grid" id="grid" aria-label="仓库列表"></section>
+
+        <div id="empty" class="empty" hidden>
+          <div class="empty-icon">⌕</div>
+          <p>没有匹配的仓库</p>
+          <span>换个关键词或筛选条件试试</span>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>数据源自 <a href="https://github.com/Litien-dai?tab=starred-pages" target="_blank" rel="noopener noreferrer">GitHub Starred</a> · 由 GitHub Actions 每日自动同步</p>
+      </footer>
+    </div>
+    <script src="assets/app.js"></script>
   </body>
 </html>
