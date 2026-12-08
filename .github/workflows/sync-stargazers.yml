@@ -23,14 +23,19 @@ jobs:
 
       - name: Fetch starred repositories via GitHub API
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
         run: |
           set -euo pipefail
-          gh api --paginate \
-            -H "Accept: application/vnd.github+json" \
-            "user/starred?per_page=100&sort=updated" \
-            --jq '[.[] | {
+          rm -f /tmp/page*.json
+          for page in 1 2 3 4 5; do
+            curl -fsS -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/users/${OWNER}/starred?per_page=100&page=${page}&sort=updated" \
+              > "/tmp/page${page}.json"
+            n=$(jq 'length' "/tmp/page${page}.json")
+            echo "第 ${page} 页: ${n} 条"
+            if [ "$n" -lt 100 ]; then break; fi
+          done
+          jq -s -c 'add' /tmp/page*.json | jq -c '[.[] | {
               name: .name,
               full_name: .full_name,
               html_url: .html_url,
@@ -40,8 +45,8 @@ jobs:
               forks_count: .forks_count,
               topics: .topics,
               updated_at: .updated_at
-            }]' > /tmp/repos.jsonl
-          jq -s -c 'add // []' /tmp/repos.jsonl > /tmp/repos.json
+            }]' > /tmp/repos.json
+          echo "共 $(jq 'length' /tmp/repos.json) 条星标记录"
 
       - name: Generate data/starred.json
         run: |
